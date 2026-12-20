@@ -9,7 +9,7 @@ with sync_playwright() as p:
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.set_default_timeout(9000)
-    page.goto(url)
+    page.goto(url.split("#")[0]+"#home")
     def route(where):
         page.evaluate("hash=>location.hash=hash",where)
         page.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))")

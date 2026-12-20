@@ -255,6 +255,7 @@ function references(){
 function render(){
  cancelAnimationFrame(runFrame)
  let hash=location.hash.slice(1),[page,item]=hash.split('-'),n=Number(item);
+ if(studio(hash))return;
  if(/^\d+$/.test(hash)&&Number(hash)>0&&Number(hash)<=56){location.replace('robotics.html#'+hash);return}
  let day=page==='day'&&Number.isInteger(n)&&n>=1&&n<=56,weekOK=page==='week'&&Number.isInteger(n)&&n>=1&&n<=8;
  let w=day?Math.floor((n-1)/7):n-1;

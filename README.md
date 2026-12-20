@@ -1,6 +1,38 @@
-# Pocket Rover
+# Robot Workshop
 
-[Open the eight-week course](https://dhanadeep6.github.io/robotics/) · [Build guide](https://dhanadeep6.github.io/robotics/#build) · [Command sandbox](https://dhanadeep6.github.io/robotics/#control) · [Original Flight Lab](https://dhanadeep6.github.io/robotics/robotics.html)
+[Open the workshop](https://dhanadeep6.github.io/robotics/) · [Project sheets](https://dhanadeep6.github.io/robotics/sheets.html) · [Glossary](https://dhanadeep6.github.io/robotics/#studio-dictionary) · [My work](https://dhanadeep6.github.io/robotics/#studio-record)
+
+Each of the eight tracks has eight weeks of material and seven activities per week. Choose one track at a time. The seven simulation tracks share a lesson, animated experiment and checks across each week's seven distinct tasks. The original rover curriculum has a separate lesson per day.
+
+| Track | Demonstration |
+| --- | --- |
+| [Quadrotor UAV](https://dhanadeep6.github.io/robotics/#studio-uav) | Force balance, altitude response and camera coverage |
+| [Humanoid](https://dhanadeep6.github.io/robotics/#studio-humanoid) | Jointed figure, gesture timing and static support |
+| [Robot arm](https://dhanadeep6.github.io/robotics/#studio-arm) | Two-link workspace, inverse kinematics and load estimates |
+| [Quadruped](https://dhanadeep6.github.io/robotics/#studio-walker) | Contact schedules and two-link leg reach |
+| [Underwater ROV](https://dhanadeep6.github.io/robotics/#studio-sub) | Passive float and simulated pressure log |
+| [Fixed-wing UAV](https://dhanadeep6.github.io/robotics/#studio-wing) | Paper wing, balance and synthetic glide replay |
+| [Warehouse robot](https://dhanadeep6.github.io/robotics/#studio-warehouse) | Grid search, footprint constraints and drift |
+| [Pocket Rover](https://dhanadeep6.github.io/robotics/#home) | USB and Wi-Fi commands with a small two-wheel ESP32 build |
+
+The new tracks use simplified offline models and passive desk experiments. Only Pocket Rover includes powered build instructions. The sample messages are teaching examples and cannot operate hardware. The original Flight Lab remains a separate resource.
+
+## Run the model behind the lab
+
+Python 3.9 or newer is sufficient for [robot_lab.py](robot_lab.py). Use the displayed slider ranges. Open a lesson, select Record readings and copy the exact command from your notebook.
+
+```sh
+python robot_lab.py --list
+python robot_lab.py lift 500 4.9 0
+python robot_lab.py wave 60 30 4 --phase 0.25
+python robot_lab.py height 4 2 2.8 --trace > replay.csv
+```
+
+Use My work to download per-track reports and back up the seven new records together. Pocket Rover has its own Progress backup. Keep both files before moving between browsers.
+
+## Pocket Rover
+
+[Open the rover course](https://dhanadeep6.github.io/robotics/#home) · [Build guide](https://dhanadeep6.github.io/robotics/#build) · [Command sandbox](https://dhanadeep6.github.io/robotics/#control) · [Original Flight Lab](https://dhanadeep6.github.io/robotics/robotics.html)
 
 Start free in a browser. Explore 56 lessons, eight animated labs, an interactive parser, eight Python challenges and a simulated controller. The goal is a small two-wheel robot that accepts explicit text commands and returns status. A compatible phone can speak replies with an installed local English voice. There is no speech recognition or autonomous navigation in the firmware.
 
@@ -8,7 +40,7 @@ Start free in a browser. Explore 56 lessons, eight animated labs, an interactive
 
 Download [pocket-rover.zip](https://dhanadeep6.github.io/robotics/pocket-rover.zip), extract it and open index.html in a recent desktop browser. The lessons and models use local files. External readings and tool installation need internet. For a local HTTP origin run `python -m http.server 8000 --bind 127.0.0.1` in the extracted folder and open http://127.0.0.1:8000/.
 
-Notes and completion records stay in the current browser and origin. Use Progress to export a backup before changing device or origin. Import replaces the rover record. Browser storage on file URLs can vary. Your original Flight Lab record remains separate. Keep personal notes, Wi-Fi passwords and unredacted serial output out of the public repo.
+Notes and completion records stay in the current browser and origin. For Pocket Rover, use Progress to export a backup before changing device or origin. Import replaces the rover record. Browser storage on file URLs can vary. Your original Flight Lab record remains separate. Keep personal notes, Wi-Fi passwords and unredacted serial output out of the public repo.
 
 ## Learning files
 
@@ -27,6 +59,6 @@ With a USB board attached, use Arduino IDE and the correct sketch folder. Platfo
 
 ## Tests
 
-Run the Python workbook tests and `python tests/browser.py` from this directory. The browser suite needs Playwright for Python and installed Chrome. It checks all lesson quizzes, numerical challenges, the parser, local backup restore, simulated motion and the embedded phone page with mock HTTP responses. These checks do not exercise physical hardware.
+From a full git checkout run `python tests/test_models.py`, `python tests/studio.py`, the Python workbook tests and `python tests/browser.py` from this directory. The browser suite needs Playwright for Python and installed Chrome. It checks all lesson quizzes, numerical challenges, the parser, local backup restore, simulated motion and the embedded phone page with mock HTTP responses. These checks do not exercise physical hardware.
 
 The static site publishes from main at the root. Rebuild the offline package after changes with `python package_course.py`.

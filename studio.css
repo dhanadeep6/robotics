@@ -1,0 +1,87 @@
+.studioHero h1{font-size:clamp(38px,5vw,68px)}.studioHero .intro{padding-right:16px}
+.studioHero .visual{padding:22px}
+.studioHero .visual canvas{cursor:default}
+.studioGrid canvas{border-radius:12px;background:#10363c}
+.studioGrid .card{padding:16px}
+.studioGrid .card:hover{box-shadow:0 6px 20px #10343410;transform:translateY(-2px)}
+.studioGrid .card{transition:transform .2s}
+#pager{display:flex}
+#pager button{padding:3px;width:24px;border:0;background:transparent}
+#pager button:before{content:"";background:#698486;border-radius:10px;width:10px;height:10px}
+#pager button.lit:before{background:#ff9768;width:20px}
+.studyLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:22px;align-items:start}
+.dayNav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.dayNav a{padding:10px 13px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:600;font-size:14px;background:white}
+.dayNav a.selected,.dayNav a:hover{background:var(--ink);color:white}
+.taskBox{background:var(--mint);border-color:#bfdbd1}
+.taskBox h3{font-size:24px;margin-top:6px}
+.studyLayout small,.studying .panel small{display:block;margin-bottom:8px}
+.studyLayout .scope small{margin-bottom:0}
+.studyLab{padding:14px}
+.studyLab details{margin:10px 0 0;padding:11px;border-radius:10px;background:#fff6e9}
+.studyLab details summary{font-size:15px}
+.tools:has(details[open]){position:static}
+@media(max-height:900px){.studyLayout .tools{position:static}}
+.tune{padding:12px 4px;display:grid;gap:10px}
+.tune label{font-size:15px;font-weight:600;display:grid;grid-template-columns:1.2fr 1fr 1fr;align-items:center;gap:7px}
+.tune output{text-align:right;font:600 14px var(--mono);color:var(--green)}
+.tune input,.tune select{min-width:0;margin:0;grid-column:3}
+.tune select{font-size:14px}
+.studyLab .metrics{font-size:14px;min-height:39px}
+.studyLab .scope p{line-height:1.38;margin-top:6px}
+.studyLab #captured:not(:empty){margin-top:8px}
+#jumpWeek{width:auto;max-width:100%;font-size:15px}
+.tools{min-width:0}
+.formula{padding:14px 18px;background:var(--deep);font:16px/1.5 var(--mono);color:#a8edcd;border-radius:13px;overflow-wrap:anywhere;margin-bottom:18px}
+.courseWeek{height:100%;display:flex;flex-direction:column;gap:8px}
+.courseWeek h3,.courseWeek p{margin:0}
+.courseWeek p{flex:1}
+.studying .pair{gap:14px}
+.studying h1{font-size:clamp(34px,4vw,55px)}
+.studying .hero h1{font-size:clamp(39px,5vw,67px)}
+.studying .bar a:hover{background:#e1eee7}
+.studying footer a{font-size:12px}
+.studying .column,.studying .studyLayout,.studying .pair>*{min-width:0}
+.studying .tools .actions{margin-top:11px;font-size:14px}
+.studying .scope canvas{max-height:34vh;object-fit:contain}
+.studying #app{padding-top:28px}
+.studying pre{overflow-wrap:anywhere}
+@media(min-width:961px) and (min-height:755px){.tools{position:sticky;top:10px}}
+@media(max-width:960px){
+ .studyLayout{display:flex;flex-direction:column}
+ .studyLayout>.column{display:contents}
+ .studyLayout>*{width:100%}
+ .studyLayout>.column>*{width:100%;order:2}
+ .studyLayout>.column>.taskBox{order:0}
+ .studyLayout>.tools{order:1}
+ .studying .head{gap:6px}
+ .studying .head nav{gap:3px}
+ .studying .scope canvas{max-height:unset}
+}
+@media(max-width:790px){
+ .studioHero .visual{padding:12px}
+ .studioHero .visual .row{padding:0;gap:6px}
+ .studioHero .visual .row>span{font-size:11px}
+ .studioGrid .card{padding:9px}
+ .dayNav{gap:5px;margin:11px 0}
+ .dayNav a{padding:7px;font-size:12px}
+ .studying nav a{font-size:12px}
+ .studying .head .brand{font-size:18px}
+ .studying .flight{padding:7px 10px;font-size:12px}
+ .studying .studyLab{padding:8px}
+ .tune label{font-size:13px;grid-template-columns:1.1fr .8fr 1.1fr}
+ .tune output{font-size:12px}
+ .tune select{padding:7px 3px;font-size:13px}
+ .studyLab .row button{padding:7px 9px;font-size:13px}
+ .studyLab .scope{padding:10px}
+ .studyLab .scope .row{gap:7px}
+ #pager button{width:20px}
+ .studying .metrics{font-size:13px}
+ .studying .intro{padding:19px}
+ .studying .bar{margin-bottom:14px}
+ .studying .panel h3{font-size:20px}
+ .studying .hero .actions{margin-top:12px}
+ .studying .bar select{width:100%;order:4}
+}
+@media(max-width:420px){.studying nav a{font-size:11px}.studying .head nav{gap:1px}.studying .hero .actions .btn{font-size:14px;padding:9px}.studying .brand svg{width:30px}.studying .head .brand{gap:5px}.studying nav a{padding:6px 3px}}
+@media(prefers-reduced-motion:reduce){.studioGrid .card:hover{transform:none}}

@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Robot Workshop · Practical sheets</title>
+<style>
+body{margin:0;background:#e7eee8;color:#10373a;font:16px system-ui}
+nav{padding:16px;display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap}
+button,select{font:inherit;border:1px solid #2e7462;border-radius:9px;padding:10px;color:#10373a;background:white}
+button{background:#10373a;color:white;cursor:pointer}a{color:#10373a}
+main{width:min(210mm,100%);margin:0 auto;background:white}
+svg{display:block;width:100%;height:auto}text{font-family:Arial,sans-serif;fill:#10373a}
+@page{size:A4 portrait;margin:0}
+@media print{body{background:white}main,svg{width:210mm;height:297mm;margin:0}nav{display:none}}
+</style></head><body>
+<nav><a href="index.html#studio">← Workshop</a><select aria-label="Choose a sheet" id="choose"></select><button onclick="window.print()">Print A4 / Save PDF</button></nav>
+<main id="sheet"></main>
+<script>
+const titles={uav:'Quadrotor balance cross',humanoid:'Jointed desk humanoid',arm:'Two-link drawing arm',walker:'Footfall chart and leg',sub:'Waterline observation log',wing:'Paper wing geometry',warehouse:'Aisle and payload planner',rover:'Pocket Rover deck'}
+const choose=document.getElementById('choose')
+for(let [id,n] of Object.entries(titles))choose.add(new Option(n,id))
+choose.onchange=()=>location.hash=choose.value
+window.onhashchange=draw
+function draw(){
+ const id=Object.hasOwn(titles,location.hash.slice(1))?location.hash.slice(1):'uav'
+ choose.value=id
+ const out=document.getElementById('sheet')
+ if(id==='rover'){out.innerHTML='<img style="width:100%;display:block" src="deck.svg" alt="Deck template">';return}
+ const text=(x,y,s,size=3.6,weight='normal',align='start')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+align+'" font-weight="'+weight+'">'+s+'</text>'
+ const rect=(x,y,w,h,fill='none',stroke='#153939',r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".36" rx="'+r+'"/>'
+ const line=(x,y,X,Y,dash='',col='#276753')=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+col+'" stroke-width=".36" stroke-dasharray="'+dash+'"/>'
+ const circle=(x,y,r=1.3)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="#c35528" fill="none" stroke-width=".45"/>'
+ const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ function link(x,y,l,n){return rect(x-6,y-6,l+12,12,'#eff8f0','#183a38',4)+circle(x,y)+circle(x+l,y)+text(x+l/2,y+1.3,n,3.3,'bold','middle')}
+ function table(y,cols,rows,step=11){
+  const w=178/cols.length;
+  return rect(16,y,178,(rows+1)*step)+rect(16,y,178,step,'#ddf1e8')+cols.map((n,i)=>text(18+i*w,y+step*.65,n,3.3,'bold')+line(16+i*w,y,16+i*w,y+(rows+1)*step)).join('')+many(rows,i=>line(16,y+(i+1)*step,194,y+(i+1)*step))
+ }
+ let s=text(16,17,'ROBOT WORKSHOP     /     DESK LAB     /     '+id.toUpperCase(),3.4,'bold')+text(16,30,titles[id],8,'bold')+text(16,40,'Print at 100% on A4. Check the 50 mm bar. Use a cutting mat and get help with sharp tools.',3.5)+line(16,45,194,45)
+ if(id==='uav'){
+  s+=text(16,55,'Copy these two 200 mm strips to stiff card. Orange circles are pivot marks.')
+  for(let x of [29,58])s+=rect(x-9,61,18,200,'#f9f4e9')+circle(x,161)+line(x-9,161,x+9,161,'2 1')+many(21,i=>line(x-9,61+i*10,x-(i%5?5:1),61+i*10))+text(x+1,68,'A')+text(x+1,257,'B')
+  s+=text(80,72,'Plan view',5,'bold')+rect(127,85,12,98,'#eef5ef')+rect(84,128,98,12,'#ffeddc')+circle(133,134)+text(125,81,'Front')+text(126,190,'Rear')
+  s+=text(81,205,'1. Tape the strips at right angles.')+text(81,214,'2. Clip equal weights at all four ends.')+text(81,223,'3. Suspend from the centre above a desk.')+text(81,232,'4. Move one clip inward by 20 mm.')+text(81,241,'5. Mark the compensating change.')+text(81,253,'Estimated balance shift __________ mm')
+ }else if(id==='humanoid'){
+  s+=text(16,55,'Match pivot centres. Two colours help distinguish left and right.')
+  s+=rect(19,65,70,90,'#f3f8f3','#133536',6)+rect(37,75,34,15,'#c9e3da','#133536',4)+text(54,109,'TORSO',5,'bold','middle')
+  for(let x of [26,82])s+=circle(x,76)+circle(x,148)
+  for(let i=0;i<2;i++){
+    s+=link(121,71+i*17,50,'Upper arm 50')+link(121,109+i*17,40,'Forearm 40')+link(24,171+i*18,60,'Thigh 60')+link(118,171+i*18,60,'Lower leg 60')
+  }
+  s+=text(16,209,'Use 6 pivots for shoulders, elbows and hips. Tape knees or add 2 thread loops.')+table(216,['Shoulder °','Elbow °','Tip x (cm)','Tip up (cm)','Error (cm)'],3,11)
+ }else if(id==='arm'){
+  s+=text(16,55,'Use a separate base sheet. Trace the locus at full extension and full fold.')+link(26,72,120,'Link 1  ·  120 mm')+link(26,94,90,'Link 2  ·  90 mm')+text(16,115,'Angle guide · align the pivot centre and zero direction')
+  s+=circle(104,170,46)+circle(104,170)+many(24,i=>{
+    let q=i*Math.PI/12
+    return line(104+39*Math.cos(q),170-39*Math.sin(q),104+46*Math.cos(q),170-46*Math.sin(q))+text(104+53*Math.cos(q),171-53*Math.sin(q),i*15+'°',3.1,'normal','middle')
+  })+line(104,170,150,170,'2 1')+table(235,['Target x','Target y','Elbow sign','Observed x','Observed y'],2,10)
+ }else if(id==='walker'){
+  s+=text(16,56,'Shade contact cells in a 16-part cycle. Use one colour per diagonal pair.')
+  for(let k=0;k<2;k++){
+   let y=73+74*k
+   s+=text(16,y-7,k?'B  /  Trot':'A  /  Crawl',4,'bold')
+   for(let j=0;j<4;j++){s+=text(17,y+9+j*12,['FL','FR','HL','HR'][j],4,'bold')+many(16,i=>rect(32+i*10,y+12*j,10,12,i%4?'white':'#edf7f0'))}
+   s+=many(16,i=>text(37+i*10,y+54,i+1,3.2,'normal','middle'))
+  }
+  s+=link(25,219,55,'Hip to knee')+link(120,219,55,'Knee to foot')+text(16,241,'Draw a ground line 100 mm below a hip mark on another page.')+text(16,251,'Find the farthest reachable horizontal offset __________ mm')+text(16,261,'Minimum scheduled contacts      Crawl _______     Trot _______')
+ }else if(id==='sub'){
+  s+=text(16,56,'Use a capped bottle in shallow water. Keep all batteries and electronics away.')+text(16,69,'Sketch the waterline before and after shifting the same piece of clay.')
+  for(let y of [77,135])s+=rect(30,y+4,140,40,'none','#183a39',14)+rect(170,y+17,14,14)+many(13,i=>line(18,y+i*4,24,y+i*4))
+  s+=text(16,197,'Keep this sheet dry. Record a reading only after motion settles.')+table(204,['Trial','Clay position','Front mark','Rear mark','Trim direction'],4,12)
+ }else if(id==='wing'){
+  s+=text(16,56,'Use the diagram as a crease guide on a separate sheet. No launch is required.')
+  s+=rect(22,67,92,130)+line(68,67,68,197,'3 2')+line(22,113,68,67,'2 2')+line(68,67,114,113,'2 2')+line(22,178,68,67,'2 2','#c35528')+line(68,67,114,178,'2 2','#c35528')
+  s+=text(122,76,'1. Fold the long centre line.')+text(122,88,'2. Fold top corners inward.')+text(122,100,'3. Fold the edges inward again.')+text(122,112,'4. Close along the centre line.')+text(122,124,'5. Fold matching wings.')+text(122,136,'6. Blunt the paper tip.')+text(122,163,'Trace the finished footprint')+text(122,171,'on a separate squared sheet.')+table(210,['Model','Span (cm)','Area (cm²)','Aspect ratio','CG mark (cm)'],3,12)
+ }else{
+  s+=text(16,56,'Each cell is 15 mm. Use a removable shelf at column 5. Leave a chosen gap.')
+  for(let i=0;i<11;i++){s+=text(30+i*15,67,i,3.4,'normal','middle')
+   for(let j=0;j<7;j++)s+=rect(22.5+i*15,72+j*15,15,15,i===5?'#fff0da':'white')}
+  s+=many(7,j=>text(16,81+j*15,j))+text(42,126,'S',5,'bold')+text(162,126,'G',5,'bold')+rect(24,198,14,14,'#fff0da')+rect(52,198,44,44,'#dfefe8')+circle(74,220)+text(106,205,'Footprint tests',4.6,'bold')+text(106,217,'Small · one cell')+text(106,226,'Large · three by three cells')+text(106,235,'Use the dot as the centre.')+text(16,258,'Gap row ______    Width ______    Moves ______    Payload ______')
+ }
+ s+=line(16,274,194,274)+line(16,282,66,282)+line(16,279,16,285)+line(66,279,66,285)+text(71,283,'50 mm scale check')+text(194,283,'Desk model only',3.5,'bold','end')
+ out.innerHTML='<svg viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+titles[id]+'">'+s+'</svg>'
+}
+draw()
+</script></body></html>
