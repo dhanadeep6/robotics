@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<rect width="210" height="297" fill="white"/>
+<g font-family="Arial,sans-serif" font-size="4" fill="#122f34">
+<text x="16" y="21" font-size="8" font-weight="bold">Pocket Rover / Deck template</text>
+<text x="16" y="30">A4 · Print at actual size. Measure the scale bar. All dimensions in millimetres.</text>
+<rect x="50" y="60" width="110" height="150" fill="#f9f7ef" stroke="#122f34" stroke-width=".5"/>
+<text x="105" y="45" text-anchor="middle">NOSE · NC LEVER</text><path d="M50 54H160M50 52v4m110-4v4M45 60v150m-2 0h4m-4-150h4" stroke="#122f34" stroke-width=".3"/>
+<text x="105" y="52" text-anchor="middle">110</text><text x="42" y="139" transform="rotate(-90,42,139)">150</text>
+<path d="M105 60v150M20 115h170" stroke="#2c8467" stroke-dasharray="3 2" stroke-width=".4"/>
+<g text-anchor="middle" fill="#195e52"><text x="105" y="72">Clear the switch lever</text><text x="105" y="110">Axle · 55 from front</text>
+<text x="105" y="163">Leave room for USB</text><text x="105" y="204">Rear skid</text></g>
+<g fill="none" stroke="#bc5527" stroke-width=".35" stroke-dasharray="2 1">
+<rect x="52" y="93" width="22" height="70"/><rect x="136" y="93" width="22" height="70"/>
+<rect x="20" y="82.5" width="26" height="65"/><rect x="164" y="82.5" width="26" height="65"/><circle cx="105" cy="191" r="9"/></g>
+<text x="18" y="223">Solid outline = deck. Dashed outlines = example parts below the deck.</text>
+<text x="18" y="231">Align actual shafts with the axle line. Mark tie slots from the real housings.</text>
+<text x="18" y="239">Do not cut out the dashed outlines. Adjust width for tyre clearance.</text>
+<text x="18" y="247">Place cells low and near the axle. Check balance before fixing anything.</text>
+<path d="M18 266H68M18 263v6M68 263v6" stroke="#122f34" stroke-width=".6"/>
+<text x="73" y="267">50 mm scale check</text>
+</g></svg>

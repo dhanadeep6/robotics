@@ -1,0 +1,18 @@
+<svg id="wire" xmlns="http://www.w3.org/2000/svg" width="680" height="590" viewBox="0 0 680 590" role="img" aria-label="ESP32 controls a DRV8833 with four GPIOs. Switched AA supply goes only to VM. GPIO33 connects to a normally closed switch to ground.">
+<rect width="680" height="590" rx="16" fill="#f8faf6"/>
+<g font-family="Consolas, monospace" font-size="19" fill="#122f34">
+<g fill="#dfede4" stroke="#40705b" stroke-width="2"><rect x="20" y="112" width="180" height="295" rx="15"/><rect x="308" y="112" width="204" height="295" rx="15"/></g>
+<text x="39" y="148" font-size="24" font-weight="bold">ESP32</text><text x="325" y="148" font-size="24" font-weight="bold">DRV8833</text>
+<g data-net="ctrl" fill="#136a5b">
+<g transform="translate(0 190)"><text x="115" y="6">IO25</text><path d="M200 0H308 M512 0H612" stroke="#138474" stroke-width="4"/><text x="322" y="6">AIN1</text><text x="427" y="6">AOUT1</text></g><g transform="translate(0 230)"><text x="115" y="6">IO26</text><path d="M200 0H308 M512 0H612" stroke="#138474" stroke-width="4"/><text x="322" y="6">AIN2</text><text x="427" y="6">AOUT2</text></g><g transform="translate(0 270)"><text x="115" y="6">IO27</text><path d="M200 0H308 M512 0H612" stroke="#138474" stroke-width="4"/><text x="322" y="6">BIN1</text><text x="427" y="6">BOUT1</text></g><g transform="translate(0 310)"><text x="115" y="6">IO32</text><path d="M200 0H308 M512 0H612" stroke="#138474" stroke-width="4"/><text x="322" y="6">BIN2</text><text x="427" y="6">BOUT2</text></g>
+<g transform="translate(612 210)"><path d="M0 -20V20" stroke="#138474" stroke-width="4"/><circle r="32" fill="#10383a"/><text y="6" text-anchor="middle" fill="white">L</text></g><g transform="translate(612 290)"><path d="M0 -20V20" stroke="#138474" stroke-width="4"/><circle r="32" fill="#10383a"/><text y="6" text-anchor="middle" fill="white">R</text></g></g>
+<g data-net="power">
+<path d="M94 112V60H26" fill="none" stroke="#4f6db1" stroke-width="5"/><text x="23" y="45">USB</text>
+<text x="413" y="64">3 × AA</text><text x="357" y="65">+</text><text x="536" y="67">−</text>
+<path d="M372 53H339 M339 53L293 29 M289 53H270V350H308" stroke-width="4" fill="none" stroke="#c34924"/>
+<circle cx="339" cy="53" r="5" fill="#c34924"/><circle cx="289" cy="53" r="5" fill="#c34924"/><text x="136" y="86">VM switch</text>
+<text x="325" y="356">VM</text><text x="322" y="390">GND</text><text x="120" y="390">GND</text>
+<path d="M200 384H243H308 M243 384V540H666V60H555" stroke="#122f34" stroke-width="4" fill="none"/><circle cx="243" cy="384" r="6"/><text x="332" y="569">Common return</text></g>
+<g data-net="switch" fill="#724594"><text x="37" y="387">IO33</text><path d="M60 407V486H135L187 486H212V540H243" fill="none" stroke="#724594" stroke-width="4"/>
+<circle cx="135" cy="486" r="6"/><circle cx="187" cy="486" r="6"/><circle cx="243" cy="540" r="6" fill="#122f34"/><text x="115" y="467">NC</text><text x="173" y="467">COM</text><text x="280" y="487">Closed at rest</text></g>
+</g></svg>
